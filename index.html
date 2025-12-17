@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ローズダイアグラム カウンター</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>ローズダイアグラム カウンター</h1>
+
+        <div class="main-content">
+            <div class="diagram-section">
+                <canvas id="roseCanvas" width="450" height="450"></canvas>
+                <div class="rotation-control">
+                    <button id="rotateLeft">← 20°</button>
+                    <span id="rotationDisplay">回転: 0°</span>
+                    <button id="rotateRight">20° →</button>
+                </div>
+            </div>
+
+            <div class="control-section">
+                <div class="counter-grid" id="counterGrid"></div>
+
+                <div class="buttons">
+                    <label class="toggle-label">
+                        <input type="checkbox" id="mirrorToggle">
+                        <span>180°対称入力</span>
+                    </label>
+                    <button id="exportBtn">CSVエクスポート</button>
+                    <button id="importBtn">CSVインポート</button>
+                    <input type="file" id="importFile" accept=".csv" style="display:none">
+                    <button id="resetBtn">リセット</button>
+                    <button id="settingsBtn">キー設定</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="instructions">
+            <p>キーボードで各セクションをカウントアップ</p>
+        </div>
+    </div>
+
+    <!-- キー設定モーダル -->
+    <div id="settingsModal" class="modal">
+        <div class="modal-content">
+            <h2>キー設定</h2>
+            <div id="keySettings"></div>
+            <div class="modal-buttons">
+                <button id="saveSettings">保存</button>
+                <button id="closeSettings">閉じる</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
